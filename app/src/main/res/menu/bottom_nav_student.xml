@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Bottom navigation menu for STUDENT role.
+    3 tabs: Home (Browse), My Events, Profile
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@android:drawable/ic_menu_compass"
+        android:title="Explore"/>
+
+    <item
+        android:id="@+id/nav_my_events"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="My Events"/>
+
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="Profile"/>
+
+</menu>

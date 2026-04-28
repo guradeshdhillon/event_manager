@@ -1,0 +1,6 @@
+// build.gradle (Project Level)
+// Defines plugins available to all modules in this project
+
+plugins {
+    alias(libs.plugins.android.application) apply false
+}

@@ -1,0 +1,75 @@
+// build.gradle (App Level)
+// All dependencies, SDK versions, and build features are declared here.
+
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.svcet.campus'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.svcet.campus"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    // ─── Java 8+ time API support (ZonedDateTime, LocalDate, etc.) ───────────
+    compileOptions {
+        // Enable core library desugaring so java.time works on API 26+
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // ─── ViewBinding: auto-generates binding classes for all XML layouts ──────
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+dependencies {
+
+    // ── Core AndroidX ──────────────────────────────────────────────────────────
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+
+    // ── Navigation Component (Fragment management) ────────────────────────────
+    implementation 'androidx.navigation:navigation-fragment:2.8.9'
+    implementation 'androidx.navigation:navigation-ui:2.8.9'
+
+    // ── RecyclerView ──────────────────────────────────────────────────────────
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+
+    // ── Gson (JSON serialization/deserialization for File Handling) ────────────
+    // This is the core of our File Handling OOP requirement
+    implementation 'com.google.code.gson:gson:2.11.0'
+
+    // ── ZXing (QR Code Generation + Scanning) ─────────────────────────────────
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+
+    // ── QR Code image generation (Bitmap from ZXing core) ────────────────────
+    implementation 'com.google.zxing:core:3.5.3'
+
+    // ── Core Library Desugaring (enables java.time on API < 26 as safety net) ─
+    // ✅ CORRECT — group and artifact are separated by a colon
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+
+    // ── Testing ───────────────────────────────────────────────────────────────
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
+}

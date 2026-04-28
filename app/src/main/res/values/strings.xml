@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Campus Tech Events</string>
+    <string name="role_student">Student</string>
+    <string name="role_organizer">Organizer</string>
+    <string name="error_storage">Data reset due to storage issue</string>
+    <string name="error_capacity_full">This event is already full</string>
+    <string name="error_already_registered">You are already registered for this event</string>
+    <string name="error_deadline_passed">Registration deadline has passed</string>
+    <string name="label_upcoming">Upcoming</string>
+    <string name="label_ongoing">Ongoing</string>
+    <string name="label_completed">Completed</string>
+    <string name="label_cancelled">Cancelled</string>
+</resources>
